@@ -65,7 +65,7 @@ test("the discoverable Markdown is a plain-text account of the same career evide
   assert.match(markdown, /50% on comparable hardware/);
   assert.match(
     markdown,
-    /## LOWLINE\n[^]*\[Play in a desktop browser\]\(https:\/\/mopeyjellyfish\.github\.io\/destruction\/\)/,
+    /## LOWLINE\n[^]*\[Play in a desktop browser\]\(https:\/\/lowline\.davidhall\.tech\/\)/,
   );
   assert.match(markdown, /under 100 ms/);
   assert.match(
