@@ -1,6 +1,15 @@
 // Drawing coordinates follow the original 1672 × 941 workbench photograph.
 const scope = { x: 1165, y: 382 };
-const modes = ["Signal", "Pulse train", "Phase portrait", "Jellyfish"];
+const modes = [
+  "Signal",
+  "Pulse train",
+  "Phase portrait",
+  "Jellyfish",
+  "Ghost signal",
+];
+const shade = document.querySelector(".shade");
+const lamp = document.querySelector(".lamp");
+let decoded = false;
 const photo = document.querySelector(".room");
 const glassButton = document.querySelector(".tuning");
 let channel = 0;
@@ -8,8 +17,11 @@ let tunedAt = -100;
 let exploring = false;
 
 export function updateTuningTarget(cx, cy, scale, available) {
-  glassButton.hidden = !available;
+  shade.hidden = glassButton.hidden = !available;
   if (!available) return;
+  shade.style.width = 224 * scale + "px";
+  shade.style.height = 145 * scale + "px";
+  shade.style.transform = `translate(${cx + 153 * scale}px, ${cy - 379 * scale}px)`;
   const w = 348 * scale,
     h = 218 * scale;
   glassButton.style.width = w + "px";
@@ -18,20 +30,32 @@ export function updateTuningTarget(cx, cy, scale, available) {
     "translate(" + (cx - w / 2) + "px," + (cy - h / 2) + "px)";
 }
 
-export function enableTuning(getTime, redraw) {
+export function enableTuning(getTime, redraw, receive) {
   const terminalButton = document.querySelector(".scope-channel");
-  glassButton.onclick = terminalButton.onclick = () => {
-    channel = (channel + 1) % modes.length;
+  function tune(next) {
+    channel = next;
+    const ghost = channel === 4;
+    document.body.classList.toggle("night", ghost);
+    lamp.setAttribute("aria-pressed", String(!ghost));
+    const name = ghost && decoded ? "Jellyfish drift" : modes[channel];
     tunedAt = getTime();
     for (const button of [glassButton, terminalButton])
       button.setAttribute(
         "aria-label",
-        "Tune oscilloscope. Current trace: " + modes[channel],
+        ghost && !decoded
+          ? "Decode ghost signal"
+          : "Tune oscilloscope. Current trace: " + name,
       );
     terminalButton.querySelector(".scope-id").textContent =
       "CH " + (channel + 1);
-    terminalButton.querySelector(".scope-name").textContent = modes[channel];
+    terminalButton.querySelector(".scope-name").textContent =
+      ghost && !decoded ? "Decode →" : name;
     redraw();
+  }
+  lamp.onclick = shade.onclick = () => tune(channel === 4 ? 0 : 4);
+  glassButton.onclick = terminalButton.onclick = () => {
+    if (channel === 4 && !decoded) receive();
+    else tune((channel + 1) % modes.length);
   };
   glassButton.addEventListener("pointerenter", () => {
     exploring = true;
@@ -43,6 +67,16 @@ export function enableTuning(getTime, redraw) {
   });
   glassButton.addEventListener("focus", redraw);
   glassButton.addEventListener("blur", redraw);
+  return {
+    intercept() {
+      tune(4);
+      receive();
+    },
+    unlock() {
+      decoded = true;
+      tune(4);
+    },
+  };
 }
 
 function drawMeters(ctx, time, load) {
@@ -108,7 +142,8 @@ function rackLights(ctx, time, load) {
 
 function passingWindowLight(ctx, time) {
   const t = (time + 6) % 29;
-  if (t > 11) return;
+  const rain = channel === 4;
+  if (!rain && t > 11) return;
   ctx.save();
   ctx.beginPath();
   for (let i = 0; i < 13; i++) {
@@ -120,6 +155,18 @@ function passingWindowLight(ctx, time) {
     ctx.closePath();
   }
   ctx.clip();
+  if (rain) {
+    // Rain is visible only in the gaps between the slats.
+    ctx.strokeStyle = "rgba(255,212,140,.4)";
+    ctx.beginPath();
+    for (let i = 0; i < 100; i++) {
+      const x = 493 + ((i * 79.3) % 230);
+      const y = (i * 47 + time * (124 + (i % 5) * 23)) % 346;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 2, y + 12);
+    }
+    ctx.stroke();
+  }
   const x = 460 + t * 31;
   const light = ctx.createRadialGradient(x, 160, 0, x, 160, 146);
   light.addColorStop(0, "rgba(173,216,225,.20)");
@@ -166,6 +213,33 @@ function jellyfish(ctx, t) {
 
 function drawTrace(ctx, time, mode) {
   ctx.beginPath();
+  if (mode === 4) {
+    if (decoded) {
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        const size = [0.45, 0.69, 1.12, 0.58, 0.36][i];
+        ctx.translate(
+          scope.x + (i - 2) * 61,
+          scope.y + Math.sin(time * 0.7 + i * 4) * 18,
+        );
+        ctx.scale(size, size);
+        ctx.translate(-scope.x, -scope.y);
+        jellyfish(ctx, time + i * 3);
+        ctx.restore();
+      }
+    } else {
+      for (let i = 0; i <= 300; i++) {
+        ctx.lineTo(
+          scope.x - 150 + i,
+          scope.y +
+            Math.sin((i * Math.PI) / 30) * 21 +
+            Math.sin(i * 9 + time * 12) * (4 + 4 * Math.cos(time * 2)),
+        );
+      }
+      ctx.stroke();
+    }
+    return;
+  }
   if (mode === 3) {
     jellyfish(ctx, time);
     return;
@@ -260,7 +334,16 @@ export function drawInstruments(ctx, time) {
   drawTrace(ctx, time, mode);
   ctx.shadowBlur = 0;
   const hint = exploring || document.activeElement === glassButton;
-  if (hint || channel !== 0 || elapsed < 2.5) {
+  if (channel === 4) {
+    ctx.font = "16px Plex, monospace";
+    ctx.fillStyle = "#ffe1a9";
+    ctx.fillText(
+      decoded ? "05 / @MOPEYJELLYFISH" : "05 / GHOST SIGNAL",
+      1025,
+      312,
+    );
+    ctx.fillText(decoded ? "SIGNAL LOCKED" : "[ DECODE → ]", 1025, 471);
+  } else if (hint || channel !== 0 || elapsed < 2.5) {
     ctx.font = "13px Plex, monospace";
     ctx.fillStyle = "#ffd99d";
     ctx.fillText(

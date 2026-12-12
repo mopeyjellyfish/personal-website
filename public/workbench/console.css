@@ -1502,3 +1502,212 @@ html:not(.enhanced) .scope-channel {
     display: none;
   }
 }
+
+/* Local depth layers use the same coordinate system as the instrument glass. */
+.foreground,
+.light-cone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.foreground {
+  background: url(room.webp) center/cover;
+  mask-image: linear-gradient(transparent 80%, black 92%);
+  transform-origin: 50% 82%;
+}
+.light-cone {
+  background:
+    radial-gradient(ellipse 245px 148px at 85% 12%, #ffb4565e, transparent),
+    conic-gradient(
+      from 136deg at 86% 11%,
+      transparent,
+      #ffbd6621 30deg,
+      #ffca7c1f 53deg,
+      transparent 70deg
+    );
+  mask-image: linear-gradient(black 14%, transparent 83%);
+  mix-blend-mode: screen;
+}
+.shade {
+  cursor: pointer;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+.landing header {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.landing nav a {
+  pointer-events: auto;
+}
+.landing .lamp {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffcf8c;
+}
+.lamp svg {
+  filter: drop-shadow(0 0 6px #ffac38a8);
+}
+.lamp:hover,
+.landing:has(.shade:hover) .lamp {
+  color: white;
+}
+.landing .motion {
+  margin-left: 0;
+}
+html:not(.enhanced) .lamp {
+  display: none;
+}
+@media (max-width: 760px), (max-width: 1050px) and (orientation: portrait) {
+  .lamp {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .lamp span,
+  .scrollhint {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .landing footer {
+    gap: 4px;
+  }
+  .landing .enter {
+    padding: 0 9px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-paused])
+    :is(
+      .room,
+      .foreground,
+      .light-cone,
+      #atmosphere,
+      .identity h1 span,
+      .enter
+    ) {
+    transition:
+      filter 0.65s ease,
+      opacity 0.45s ease,
+      color 0.5s;
+  }
+}
+.night .light-cone {
+  opacity: 0;
+}
+.night :is(.room, .foreground) {
+  filter: brightness(0.38) hue-rotate(147deg) saturate(0.7);
+}
+.night #atmosphere,
+.night .enter,
+.night .screen,
+.night #file-search {
+  filter: hue-rotate(143deg);
+}
+.night .picture.color {
+  filter: hue-rotate(-143deg);
+}
+.night .landing :is(.lamp, .eyebrow, h1 span) {
+  color: #97f5eb;
+}
+.night .lamp svg {
+  filter: drop-shadow(0 0 5px #5ee8df);
+}
+.night .grade {
+  background-color: #00142130;
+}
+#receiver {
+  color: #bcfff6;
+  background: radial-gradient(ellipse at top, #12302e, #061315);
+  border: 1px solid #589691;
+  border-radius: 12px;
+  padding: clamp(16px, 4vw, 32px);
+  width: min(460px, 92vw);
+  max-height: 90dvh;
+  font:
+    14px/1.5 Plex,
+    monospace;
+  box-shadow:
+    0 20px 100px #000a,
+    inset 0 0 28px #0005;
+}
+#receiver::backdrop {
+  background: #010909bf;
+  backdrop-filter: blur(6px);
+}
+body:has(#receiver[open]) {
+  overflow: hidden;
+}
+#receiver header,
+#receiver label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 44px;
+}
+#receiver header {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid #6bb6ad55;
+}
+#receiver header button {
+  min-height: 44px;
+}
+#receiver h2 {
+  color: #bcfff6;
+  font:
+    700 46px/1 Barlow,
+    sans-serif;
+  margin: 20px 0 0;
+}
+#receiver p {
+  color: #d0e8e5;
+}
+#receiver svg {
+  width: 100%;
+  background:
+    linear-gradient(#9ff3 1px, transparent 1px),
+    linear-gradient(90deg, #9ff3 1px, transparent 1px), #001211;
+  background-size: 5% 25%;
+  border: 1px solid #448583;
+  fill: none;
+  stroke: #96fff1;
+  stroke-width: 2;
+}
+#receiver .target {
+  stroke: #ffc57a;
+  stroke-dasharray: 3 4;
+  stroke-width: 4;
+}
+#receiver input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #91fbee;
+  height: 40px;
+  cursor: pointer;
+}
+#receiver output {
+  min-width: 4ch;
+}
+#receiver .decode {
+  width: 100%;
+  background: #a6fff1;
+  color: #041b19;
+  min-height: 46px;
+  font-weight: bold;
+  border-radius: 3px;
+}
+#receiver .decode:disabled {
+  opacity: 0.42;
+  cursor: default;
+}

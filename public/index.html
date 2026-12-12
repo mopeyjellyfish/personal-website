@@ -69,7 +69,10 @@
           height="941"
           fetchpriority="high"
           alt=""
-        /><canvas id="atmosphere" width="1672" height="941"></canvas>
+        />
+        <div class="foreground"></div>
+        <div class="light-cone"></div>
+        <canvas id="atmosphere" width="1672" height="941"></canvas>
       </div>
       <div class="grade" aria-hidden="true"></div>
       <section class="landing" id="workbench" aria-labelledby="name">
@@ -92,6 +95,7 @@
           hidden
           aria-label="Tune oscilloscope. Current trace: Signal"
         ></button>
+        <span class="shade" aria-hidden="true" hidden></span>
         <div class="identity">
           <div class="eyebrow">Platform engineering</div>
           <h1 id="name">DAVID <span>HALL</span></h1>
@@ -103,6 +107,24 @@
           <a class="enter" href="#fanatics" data-enter="0"
             ><kbd aria-hidden="true">↵</kbd> Enter terminal</a
           ><span class="scrollhint">or scroll to approach</span
+          ><button
+            class="lamp"
+            aria-label="Desk lamp"
+            title="Toggle desk lamp (L)"
+            aria-pressed="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3h8l4 10H4ZM12 13v8m-5 0h10m-1-8v4" /></svg
+            ><span>Lamp</span></button
           ><button
             class="motion"
             aria-pressed="false"
@@ -594,6 +616,31 @@
         </section>
       </div>
     </main>
+    <dialog id="receiver" aria-labelledby="receiver-title">
+      <form method="dialog">
+        <header>
+          DH/OS &nbsp; / &nbsp; CH 05<button aria-label="Close receiver">
+            Close ×
+          </button>
+        </header>
+        <h2 id="receiver-title">Ghost signal</h2>
+        <p>Match the solid wave to the dotted transmission.</p>
+        <svg viewBox="0 0 360 124" aria-hidden="true">
+          <path class="target"></path>
+          <path class="trace"></path>
+        </svg>
+        <label
+          >Frequency <input type="range" min="1" max="8" value="2" />
+          <output></output
+        ></label>
+        <label
+          >Amplitude <input type="range" min="1" max="8" value="6" />
+          <output></output
+        ></label>
+        <p role="status"></p>
+        <button type="button" class="decode" disabled>Decode transmission →</button>
+      </form>
+    </dialog>
     <dialog id="file-search" aria-labelledby="search-title">
       <header>
         <h2 id="search-title">Open file</h2>

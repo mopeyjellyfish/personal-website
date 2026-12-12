@@ -1,3 +1,4 @@
+import { setupReceiver } from "./receiver.js";
 import {
   drawInstruments,
   drawTerminalScope,
@@ -52,6 +53,8 @@ function focusFile() {
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
 }
+const foreground = select(".foreground");
+const receiver = select("#receiver");
 const finder = select("#file-search");
 const query = select("#query");
 const matches = select(".matches");
@@ -67,7 +70,8 @@ function renderScope() {
     !engaged ||
     document.hidden ||
     !scopeCanvas.clientWidth ||
-    finder.open
+    finder.open ||
+    receiver.open
   )
     return;
   drawTerminalScope(scopeCtx, phase);
@@ -85,7 +89,14 @@ function filterFiles() {
     .toLowerCase()
     .replace(/^open\s+/, "")
     .replace(/^~\//, "");
-  for (const [i, button] of Array.from(matches.children).entries()) {
+  hiddenFile.hidden = ![
+    "ghost",
+    "ghost signal",
+    "jellyfish",
+    "mopeyjellyfish",
+    ".ghost",
+  ].includes(term);
+  for (const [i, button] of fileResults.entries()) {
     button.hidden = !(
       pages[i].dataset.path +
       " " +
@@ -112,6 +123,15 @@ for (const [i, page] of pages.entries()) {
   };
   matches.append(result);
 }
+const fileResults = Array.from(matches.children);
+const hiddenFile = document.createElement("button");
+hiddenFile.textContent = "CH 05  /  Ghost signal";
+hiddenFile.hidden = true;
+hiddenFile.onclick = () => {
+  finder.close();
+  tuning.intercept();
+};
+matches.append(hiddenFile);
 launch.onclick = () => {
   setMenu(false);
   query.value = "";
@@ -205,7 +225,7 @@ function toggleMotion() {
 for (const button of motionControls) button.onclick = toggleMotion;
 const atmosphere = select("#atmosphere");
 const ctx = atmosphere.getContext("2d");
-const particles = Array.from({ length: 84 }, (_, i) => ({
+const particles = Array.from({ length: 132 }, (_, i) => ({
   x: (i * 457.17 + 119) % 1672,
   y: (i * 313.31 + 431) % 941,
   drift: 0.18 + (i % 7) * 0.05,
@@ -221,12 +241,27 @@ function glow(x, y, r, c) {
 function drawRoom(t) {
   ctx.clearRect(0, 0, 1672, 941);
   drawInstruments(ctx, t);
+  const night = document.body.classList.contains("night");
+  // Bounce phosphor light off the keycaps and track the lens across the glass.
+  ctx.save();
+  ctx.translate(1132, 654);
+  ctx.scale(1, 0.26);
   glow(
-    1437,
-    112,
-    168,
-    "rgba(255,169,67," + (0.085 + 0.038 * Math.sin(t * 1.18)) + ")",
+    0,
+    0,
+    345,
+    "rgba(255,178,83," + ((night ? 0.43 : 0.14) + 0.04 * Math.cos(t * 3)) + ")",
   );
+  ctx.restore();
+  glow(1170, 380, 316, night ? "rgba(255,156,42,.21)" : "rgba(255,145,22,.08)");
+  glow(1290 - vx * 78, 296 - vy * 42, 95, "rgba(255,216,167,.08)");
+  if (!night)
+    glow(
+      1437,
+      112,
+      168,
+      "rgba(255,169,67," + (0.085 + 0.038 * Math.sin(t * 1.18)) + ")",
+    );
   glow(
     745,
     540,
@@ -243,11 +278,18 @@ function drawRoom(t) {
     const x = (p.x + t * 5 * p.drift + Math.sin(t * 0.25 + p.y) * 7) % 1672;
     const y = 941 - ((p.y + t * (3 + 5 * p.drift)) % 941);
     const alpha =
-      (0.08 + 0.15 * (0.5 + 0.5 * Math.sin(p.x + t * 0.65))) *
+      (0.1 + 0.24 * (0.5 + 0.5 * Math.sin(p.x + t * 0.65))) *
       (x > 430 ? 1 : 0.32);
     ctx.fillStyle = "rgba(255,223,172," + alpha + ")";
     ctx.beginPath();
-    ctx.arc(x, y, p.radius, 0, Math.PI * 2);
+    const near = p.radius > 1.5;
+    ctx.arc(
+      x - vx * (near ? 60 : 8),
+      y - vy * (near ? 42 : 8),
+      near ? 2.4 : p.radius,
+      0,
+      Math.PI * 2,
+    );
     ctx.fill();
   }
 }
@@ -315,14 +357,18 @@ function render(now) {
   vx += (px - vx) * 0.06;
   vy += (py - vy) * 0.06;
   const float = idle ? (1 - p) * (1 - p) : 0;
-  const driftX = (Math.sin(phase * 0.29) * 2.8 + vx * 4) * float;
-  const driftY = (Math.sin(phase * 0.39) * 1.9 + vy * 3) * float;
+  foreground.style.transform = `translate(${-vx * 16 * float}px, ${-vy * 9 * float}px) scale(${1.018 + p * 0.12})`;
+  const driftX = (Math.sin(phase * 0.29) * 2.8 + vx * 14) * float;
+  const driftY = (Math.sin(phase * 0.39) * 1.9 + vy * 9) * float;
   const z =
     initialScale *
     Math.pow(endScale / initialScale, p) *
-    (1 + float * 0.003 * (1 + Math.sin(phase * 0.34)));
+    (1 + float * 0.018 + float * 0.003 * (1 + Math.sin(phase * 0.34)));
   const cx = (left + 1166 * initialScale) * (1 - p) + width * 0.5 * p + driftX;
-  const cy = (top + 379 * initialScale) * (1 - p) + height * 0.5 * p + driftY;
+  // Dip toward the keys before settling level with the tube.
+  const arc = Math.sin(Math.PI * p) * Math.min(height * 0.055, 46);
+  const cy =
+    (top + 379 * initialScale) * (1 - p) + height * 0.5 * p + driftY - arc;
   world.style.transform =
     "matrix(" +
     z +
@@ -398,7 +444,7 @@ function render(now) {
     );
     lastClock = Math.floor(now / 1000);
   }
-  if (idle || flight) requestFrame();
+  if ((idle && !receiver.open) || flight) requestFrame();
 }
 function travel(inside, instant = false) {
   const target = inside ? limit : 0;
@@ -429,6 +475,7 @@ function goOutside(instant = false) {
   travel(false, instant);
 }
 function restoreRoute() {
+  if (receiver.open) receiver.close();
   if (finder.open) finder.close();
   const aliases = {
     work: "black-cow",
@@ -463,8 +510,19 @@ for (const type of ["wheel", "touchstart"]) {
   );
 }
 window.addEventListener("keydown", (e) => {
-  if (finder.open || e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented)
+  if (
+    receiver.open ||
+    finder.open ||
+    e.altKey ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.defaultPrevented
+  )
     return;
+  if (e.key.toLowerCase() === "l" && !e.repeat) {
+    select(".lamp").click();
+    return;
+  }
   if (engaged && e.key === "/") {
     e.preventDefault();
     launch.click();
@@ -526,14 +584,26 @@ document.documentElement.classList.add("enhanced");
 history.scrollRestoration = "manual";
 screen.inert = true;
 screen.setAttribute("aria-hidden", "true");
-enableTuning(
+const tuning = enableTuning(
   () => phase,
   () => {
     renderScope();
     lastDraw = -Infinity;
     requestFrame();
   },
+  () => {
+    receiver.showModal();
+    renderScope();
+  },
 );
+setupReceiver(receiver, () => {
+  tuning.unlock();
+  if (engaged) goOutside();
+});
+receiver.addEventListener("close", () => {
+  renderScope();
+  requestFrame();
+});
 openFile(0);
 measure();
 if (location.hash) restoreRoute();
