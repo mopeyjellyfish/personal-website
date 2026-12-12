@@ -8,13 +8,13 @@ execFileSync(process.execPath, [
   new URL("build.mjs", import.meta.url).pathname,
 ]);
 const index = await readFile(new URL("index.html", output), "utf8");
+const entries = [...index.matchAll(/<article\s+id="([^"]+)"/g)].map(
+  (match) => match[1],
+);
 
 test("each terminal file has a matching deep link and keyboard number", () => {
-  const entries = [...index.matchAll(/<article\s+id="([^"]+)"/g)].map(
-    (match) => match[1],
-  );
   const links = [...index.matchAll(/href="#([^"]+)"\s+data-file="(\d+)"/g)];
-  assert.equal(entries.length, 6);
+  assert.equal(entries.length, 7);
   assert.deepEqual(
     links.map((match) => match[1]),
     entries,
@@ -23,6 +23,18 @@ test("each terminal file has a matching deep link and keyboard number", () => {
     links.map((match) => Number(match[2])),
     entries.map((_, i) => i),
   );
+});
+
+test("the landing shortcuts and number keys follow the file order", async () => {
+  const shortcuts = [
+    ...index.matchAll(/href="#([^"]+)"\s+data-enter="(\d+)"/g),
+  ];
+  assert.equal(shortcuts.length, 3);
+  for (const [, id, position] of shortcuts)
+    assert.equal(entries[Number(position)], id);
+  assert.ok(index.includes("<kbd>1–" + entries.length + "</kbd>"));
+  const js = await readFile(new URL("workbench/console.js", output), "utf8");
+  assert.ok(js.includes("/^[1-" + entries.length + "]$/"));
 });
 
 test("the release contains the linked local files, fonts, modules and archived CVs", async () => {
@@ -51,6 +63,10 @@ test("the discoverable Markdown is a plain-text account of the same career evide
   assert.match(markdown, /## Fanatics Betting and Gaming/);
   assert.match(markdown, /Head of Technology · Sep 2021 – Jun 2023/);
   assert.match(markdown, /50% on comparable hardware/);
+  assert.match(
+    markdown,
+    /## LOWLINE\n[^]*\[Play in a desktop browser\]\(https:\/\/mopeyjellyfish\.github\.io\/destruction\/\)/,
+  );
   assert.match(markdown, /under 100 ms/);
   assert.match(
     markdown,
