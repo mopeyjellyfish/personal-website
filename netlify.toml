@@ -6,6 +6,20 @@
   NODE_VERSION = "22"
 
 [[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; object-src 'self'; frame-ancestors 'none'"
+
+[[headers]]
   for = "/profile.md"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"

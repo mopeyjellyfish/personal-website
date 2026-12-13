@@ -2,7 +2,7 @@
 import { createDocument } from "@mixmark-io/domino";
 import { writeCV } from "./cv.mjs";
 import { profileFiles } from "./profile.mjs";
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const entries = [
@@ -11,6 +11,7 @@ const entries = [
   "favicon.ico",
   "CV-David_Hall_2018.pdf",
 ];
+await rm(new URL("build/", root), { recursive: true, force: true });
 await mkdir(new URL("build/", root), { recursive: true });
 for (const entry of entries) {
   await cp(new URL("public/" + entry, root), new URL("build/" + entry, root), {
