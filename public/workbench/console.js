@@ -544,7 +544,7 @@ window.addEventListener("keydown", (e) => {
     goOutside();
     return;
   }
-  if (engaged && /^[1-7]$/.test(e.key)) {
+  if (engaged && /^[1-8]$/.test(e.key)) {
     e.preventDefault();
     goInside(Number(e.key) - 1);
     return;

@@ -52,6 +52,7 @@ export function profileFiles(document) {
     "fanatics",
     "black-cow",
     "experience",
+    "totalled",
     "lowline",
     "rhubarb",
     "personal-site",

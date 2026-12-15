@@ -92,8 +92,8 @@
             /><span>dh.</span>
           </div>
           <nav aria-label="Portfolio">
-            <a href="#experience" data-enter="5">Experience</a
-            ><a href="#contact" data-enter="6">Contact</a>
+            <a href="#experience" data-enter="6">Experience</a
+            ><a href="#contact" data-enter="7">Contact</a>
           </nav>
         </header>
         <button
@@ -171,14 +171,15 @@
               <div class="treegroup">~/work</div>
               <a href="#fanatics" data-file="0"><span>01</span> Fanatics</a
               ><a href="#black-cow" data-file="1"><span>02</span> Black Cow</a
-              ><a href="#lowline" data-file="2"><span>03</span> LOWLINE</a
-              ><a href="#rhubarb" data-file="3"><span>04</span> Rhubarb</a
-              ><a href="#personal-site" data-file="4"
-                ><span>05</span> Personal site</a
+              ><a href="#totalled" data-file="2"><span>03</span> TOTALLED</a
+              ><a href="#lowline" data-file="3"><span>04</span> LOWLINE</a
+              ><a href="#rhubarb" data-file="4"><span>05</span> Rhubarb</a
+              ><a href="#personal-site" data-file="5"
+                ><span>06</span> Personal site</a
               >
               <div class="treegroup">~/profile</div>
-              <a href="#experience" data-file="5"><span>06</span> Experience</a
-              ><a href="#contact" data-file="6"><span>07</span> Contact</a>
+              <a href="#experience" data-file="6"><span>07</span> Experience</a
+              ><a href="#contact" data-file="7"><span>08</span> Contact</a>
               <button
                 class="scope-channel"
                 aria-label="Tune oscilloscope. Current trace: Signal"
@@ -332,6 +333,51 @@
                     </dd>
                   </div>
                 </dl>
+              </article>
+              <article id="totalled" data-path="work/totalled">
+                <p class="meta">Browser game / WebGPU and Rust/WASM</p>
+                <h2>TOTALLED</h2>
+                <div class="spread">
+                  <div class="prose">
+                    <p>
+                      TOTALLED is a browser racing and demolition derby game I
+                      built with Three.js WebGPU and Rust compiled to
+                      WebAssembly. Pick one of six vehicles in the garage and
+                      take on the pack across dirt oval, demolition bowl,
+                      figure-eight and free-practice events at Placerville.
+                    </p>
+                    <p>
+                      The vehicle and soft-terrain solver runs in a web worker
+                      at 240 steps per second alongside deformable bodywork,
+                      dynamic weather and procedural audio. You need a desktop
+                      browser with WebGPU and hardware acceleration enabled to
+                      play.
+                    </p>
+                    <a href="https://totalled.davidhall.tech/"
+                      >Play in a desktop browser</a
+                    ><a href="https://github.com/mopeyjellyfish/totalled"
+                      >Read the source</a
+                    >
+                  </div>
+                  <figure>
+                    <div class="picture">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="810"
+                        src="workbench/totalled.webp"
+                        alt="TOTALLED’s number 88 dirt rally hatchback lined up under the Placerville Fairgrounds starting gantry on a banked red-clay oval."
+                      />
+                    </div>
+                    <figcaption>
+                      <span class="caption">TOTALLED / Placerville track</span
+                      ><button class="mode" aria-pressed="false">
+                        True colour
+                      </button>
+                    </figcaption>
+                  </figure>
+                </div>
               </article>
               <article id="lowline" data-path="work/lowline">
                 <p class="meta">Browser game / Three.js and Rapier</p>
@@ -609,7 +655,7 @@
                 ><kbd>/</kbd> Find</span
               >
             </button>
-            <span class="keys"><kbd>1–7</kbd> Open</span>
+            <span class="keys"><kbd>1–8</kbd> Open</span>
             <button
               class="terminal-motion"
               aria-pressed="false"
