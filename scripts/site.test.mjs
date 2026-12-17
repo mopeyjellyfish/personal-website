@@ -14,7 +14,7 @@ const entries = [...index.matchAll(/<article\s+id="([^"]+)"/g)].map(
 
 test("each terminal file has a matching deep link and keyboard number", () => {
   const links = [...index.matchAll(/href="#([^"]+)"\s+data-file="(\d+)"/g)];
-  assert.equal(entries.length, 8);
+  assert.equal(entries.length, 9);
   assert.deepEqual(
     links.map((match) => match[1]),
     entries,
@@ -63,6 +63,10 @@ test("the discoverable Markdown is a plain-text account of the same career evide
   assert.match(markdown, /## Fanatics Betting and Gaming/);
   assert.match(markdown, /Head of Technology · Sep 2021 – Jun 2023/);
   assert.match(markdown, /50% on comparable hardware/);
+  assert.match(
+    markdown,
+    /## Wormz\n[^]*\[Play in a browser\]\(https:\/\/worms\.davidhall\.tech\/\)/,
+  );
   assert.match(
     markdown,
     /## TOTALLED\n[^]*\[Play in a desktop browser\]\(https:\/\/totalled\.davidhall\.tech\/\)/,

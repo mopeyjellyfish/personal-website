@@ -482,6 +482,7 @@ function restoreRoute() {
     portfolio: "black-cow",
     resume: "experience",
     about: "experience",
+    wormz: "worms",
   };
   const hash = location.hash.slice(1);
   const index = pages.findIndex((page) => page.id === (aliases[hash] || hash));
@@ -544,7 +545,7 @@ window.addEventListener("keydown", (e) => {
     goOutside();
     return;
   }
-  if (engaged && /^[1-8]$/.test(e.key)) {
+  if (engaged && /^[1-9]$/.test(e.key)) {
     e.preventDefault();
     goInside(Number(e.key) - 1);
     return;

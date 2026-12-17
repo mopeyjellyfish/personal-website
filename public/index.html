@@ -92,8 +92,8 @@
             /><span>dh.</span>
           </div>
           <nav aria-label="Portfolio">
-            <a href="#experience" data-enter="6">Experience</a
-            ><a href="#contact" data-enter="7">Contact</a>
+            <a href="#experience" data-enter="7">Experience</a
+            ><a href="#contact" data-enter="8">Contact</a>
           </nav>
         </header>
         <button
@@ -171,15 +171,16 @@
               <div class="treegroup">~/work</div>
               <a href="#fanatics" data-file="0"><span>01</span> Fanatics</a
               ><a href="#black-cow" data-file="1"><span>02</span> Black Cow</a
-              ><a href="#totalled" data-file="2"><span>03</span> TOTALLED</a
-              ><a href="#lowline" data-file="3"><span>04</span> LOWLINE</a
-              ><a href="#rhubarb" data-file="4"><span>05</span> Rhubarb</a
-              ><a href="#personal-site" data-file="5"
-                ><span>06</span> Personal site</a
+              ><a href="#worms" data-file="2"><span>03</span> Wormz</a
+              ><a href="#totalled" data-file="3"><span>04</span> TOTALLED</a
+              ><a href="#lowline" data-file="4"><span>05</span> LOWLINE</a
+              ><a href="#rhubarb" data-file="5"><span>06</span> Rhubarb</a
+              ><a href="#personal-site" data-file="6"
+                ><span>07</span> Personal site</a
               >
               <div class="treegroup">~/profile</div>
-              <a href="#experience" data-file="6"><span>07</span> Experience</a
-              ><a href="#contact" data-file="7"><span>08</span> Contact</a>
+              <a href="#experience" data-file="7"><span>08</span> Experience</a
+              ><a href="#contact" data-file="8"><span>09</span> Contact</a>
               <button
                 class="scope-channel"
                 aria-label="Tune oscilloscope. Current trace: Signal"
@@ -330,6 +331,100 @@
                       remote gaming server’s throughput by 50% on comparable
                       hardware. That gave operators more capacity from the same
                       class of machine.
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+              <article id="worms" data-path="work/worms">
+                <p class="meta">Multiplayer game / Rust and WebSockets</p>
+                <h2>Wormz</h2>
+                <div class="spread">
+                  <div class="prose">
+                    <p>
+                      Wormz is a real-time multiplayer worm arena that runs
+                      directly in any desktop, tablet or mobile browser with no
+                      install or account required. Eat sweets, grow long, grab
+                      timed power-ups and cut off rivals across eight game modes
+                      with live leaderboards, private friend rooms and a
+                      procedural worm customiser.
+                    </p>
+                    <p>
+                      I replaced an earlier Node.js prototype with an
+                      authoritative Rust server running rooms on dedicated
+                      threads at 30 updates per second over a compact binary
+                      WebSocket protocol. One process holds 4,000 concurrent
+                      players in 124 MB of memory with 1.6 ms total tick work
+                      across all rooms.
+                    </p>
+                    <a href="https://worms.davidhall.tech/">Play in a browser</a>
+                  </div>
+                  <figure>
+                    <div class="picture">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="872"
+                        src="workbench/worms.webp"
+                        alt="Wormz lobby showing colourful worms racing for sweets around the arena behind the mode selector for Classic, Teams, Battle royale, Crown, Infection, Squads, Gold rush and Hot potato."
+                      />
+                    </div>
+                    <figcaption>
+                      <span class="caption">Wormz / multiplayer lobby</span
+                      ><button class="mode" aria-pressed="false">
+                        True colour
+                      </button>
+                    </figcaption>
+                  </figure>
+                </div>
+                <dl class="metrics">
+                  <div>
+                    <dt>Game modes</dt>
+                    <dd>8 <span>arenas &amp; rules</span></dd>
+                  </div>
+                  <div>
+                    <dt>Server capacity</dt>
+                    <dd>4,000 <span>players in 124 MB</span></dd>
+                  </div>
+                  <div>
+                    <dt>Tick rate</dt>
+                    <dd>30 <span>updates / sec</span></dd>
+                  </div>
+                </dl>
+                <dl class="results">
+                  <div>
+                    <dt>Eight distinct modes</dt>
+                    <dd>
+                      Play Classic, Teams (with underdog boosts), 100-worm
+                      Battle Royale, three-player Squads with revive beacons,
+                      Crown king-of-the-hill, Infection, Gold Rush and Hot
+                      Potato.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Rust server rewrite</dt>
+                    <dd>
+                      Compared with the original single-threaded Node.js server
+                      that saturated below 1,000 players, the Rust rewrite runs
+                      at twice the update rate using half the CPU, a fifth of
+                      the memory and 40% of the bandwidth per player.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Bots with character</dt>
+                    <dd>
+                      Arenas stay lively with bots built from 32 play styles,
+                      five temperaments and four skill tiers that keep their
+                      names between lives and remember who took them out.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Desktop and touch ready</dt>
+                    <dd>
+                      Steer with mouse, keyboard or touch controls, spin up a
+                      private room link to play with friends, and unlock
+                      code-drawn skins, faces, hats and particle trails backed
+                      by procedural audio.
                     </dd>
                   </div>
                 </dl>
@@ -655,7 +750,7 @@
                 ><kbd>/</kbd> Find</span
               >
             </button>
-            <span class="keys"><kbd>1–8</kbd> Open</span>
+            <span class="keys"><kbd>1–9</kbd> Open</span>
             <button
               class="terminal-motion"
               aria-pressed="false"
