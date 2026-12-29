@@ -295,7 +295,7 @@ kbd {
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  padding: clamp(16px, 2vw, 38px) 12px 14px;
+  padding: clamp(12px, 1.4vw, 24px) 12px 12px;
   min-height: 0;
   overflow: auto;
 }
@@ -323,7 +323,7 @@ kbd {
 }
 .treegroup {
   color: #edba7c;
-  margin: 23px 4px 5px;
+  margin: 14px 4px 4px;
 }
 .directory a {
   text-align: left;
@@ -1254,7 +1254,7 @@ html.enhanced:has(.screen:not([inert])) .stage {
   display: block;
   flex-shrink: 0;
   margin: auto 3px 0;
-  padding-top: 26px;
+  padding-top: 14px;
   text-align: left;
 }
 .scope-face {

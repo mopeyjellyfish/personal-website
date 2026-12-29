@@ -14,7 +14,7 @@ const entries = [...index.matchAll(/<article\s+id="([^"]+)"/g)].map(
 
 test("each terminal file has a matching deep link and keyboard number", () => {
   const links = [...index.matchAll(/href="#([^"]+)"\s+data-file="(\d+)"/g)];
-  assert.equal(entries.length, 9);
+  assert.equal(entries.length, 10);
   assert.deepEqual(
     links.map((match) => match[1]),
     entries,
@@ -32,9 +32,14 @@ test("the landing shortcuts and number keys follow the file order", async () => 
   assert.equal(shortcuts.length, 3);
   for (const [, id, position] of shortcuts)
     assert.equal(entries[Number(position)], id);
-  assert.ok(index.includes("<kbd>1–" + entries.length + "</kbd>"));
   const js = await readFile(new URL("workbench/console.js", output), "utf8");
-  assert.ok(js.includes("/^[1-" + entries.length + "]$/"));
+  if (entries.length <= 9) {
+    assert.ok(index.includes("<kbd>1–" + entries.length + "</kbd>"));
+    assert.ok(js.includes("/^[1-" + entries.length + "]$/"));
+  } else {
+    assert.ok(index.includes("<kbd>1–9</kbd> <kbd>0</kbd>"));
+    assert.ok(js.includes("/^[0-9]$/"));
+  }
 });
 
 test("the release contains the linked local files, fonts, modules and archived CVs", async () => {
@@ -63,6 +68,10 @@ test("the discoverable Markdown is a plain-text account of the same career evide
   assert.match(markdown, /## Fanatics Betting and Gaming/);
   assert.match(markdown, /Head of Technology · Sep 2021 – Jun 2023/);
   assert.match(markdown, /50% on comparable hardware/);
+  assert.match(
+    markdown,
+    /## BrickScan\n[^]*\[Open BrickScan\]\(https:\/\/lego\.davidhall\.tech\/\)/,
+  );
   assert.match(
     markdown,
     /## Wormz\n[^]*\[Play in a browser\]\(https:\/\/worms\.davidhall\.tech\/\)/,

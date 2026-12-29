@@ -482,6 +482,7 @@ function restoreRoute() {
     portfolio: "black-cow",
     resume: "experience",
     about: "experience",
+    brickscan: "lego",
     wormz: "worms",
   };
   const hash = location.hash.slice(1);
@@ -545,10 +546,13 @@ window.addEventListener("keydown", (e) => {
     goOutside();
     return;
   }
-  if (engaged && /^[1-9]$/.test(e.key)) {
-    e.preventDefault();
-    goInside(Number(e.key) - 1);
-    return;
+  if (engaged && /^[0-9]$/.test(e.key)) {
+    const target = e.key === "0" ? 9 : Number(e.key) - 1;
+    if (target < pages.length) {
+      e.preventDefault();
+      goInside(target);
+      return;
+    }
   }
   if (
     !engaged &&

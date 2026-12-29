@@ -92,8 +92,8 @@
             /><span>dh.</span>
           </div>
           <nav aria-label="Portfolio">
-            <a href="#experience" data-enter="7">Experience</a
-            ><a href="#contact" data-enter="8">Contact</a>
+            <a href="#experience" data-enter="8">Experience</a
+            ><a href="#contact" data-enter="9">Contact</a>
           </nav>
         </header>
         <button
@@ -171,16 +171,17 @@
               <div class="treegroup">~/work</div>
               <a href="#fanatics" data-file="0"><span>01</span> Fanatics</a
               ><a href="#black-cow" data-file="1"><span>02</span> Black Cow</a
-              ><a href="#worms" data-file="2"><span>03</span> Wormz</a
-              ><a href="#totalled" data-file="3"><span>04</span> TOTALLED</a
-              ><a href="#lowline" data-file="4"><span>05</span> LOWLINE</a
-              ><a href="#rhubarb" data-file="5"><span>06</span> Rhubarb</a
-              ><a href="#personal-site" data-file="6"
-                ><span>07</span> Personal site</a
+              ><a href="#lego" data-file="2"><span>03</span> BrickScan</a
+              ><a href="#worms" data-file="3"><span>04</span> Wormz</a
+              ><a href="#totalled" data-file="4"><span>05</span> TOTALLED</a
+              ><a href="#lowline" data-file="5"><span>06</span> LOWLINE</a
+              ><a href="#rhubarb" data-file="6"><span>07</span> Rhubarb</a
+              ><a href="#personal-site" data-file="7"
+                ><span>08</span> Personal site</a
               >
               <div class="treegroup">~/profile</div>
-              <a href="#experience" data-file="7"><span>08</span> Experience</a
-              ><a href="#contact" data-file="8"><span>09</span> Contact</a>
+              <a href="#experience" data-file="8"><span>09</span> Experience</a
+              ><a href="#contact" data-file="9"><span>10</span> Contact</a>
               <button
                 class="scope-channel"
                 aria-label="Tune oscilloscope. Current trace: Signal"
@@ -331,6 +332,93 @@
                       remote gaming server’s throughput by 50% on comparable
                       hardware. That gave operators more capacity from the same
                       class of machine.
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+              <article id="lego" data-path="work/lego">
+                <p class="meta">Offline web app / React, TypeScript and WASM</p>
+                <h2>BrickScan</h2>
+                <div class="spread">
+                  <div class="prose">
+                    <p>
+                      BrickScan is an offline-first LEGO set locator built for
+                      phones and desktop browsers. Point a camera at an
+                      instruction manual, box or barcode — or drop or paste any
+                      photo — to identify the set name, official artwork,
+                      original retail price (RRP), piece count, minifigures,
+                      dimensions and retirement status.
+                    </p>
+                    <p>
+                      Everything runs client-side with zero backend or API keys.
+                      A pre-compiled catalog of more than 31,000 official LEGO
+                      sets and 5,400 barcodes ships as a compact static bundle
+                      cached locally on the device, paired with on-device
+                      WebAssembly barcode decoding and manual-cover OCR so
+                      photos never leave the browser.
+                    </p>
+                    <a href="https://lego.davidhall.tech/">Open BrickScan</a>
+                  </div>
+                  <figure>
+                    <div class="picture">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="872"
+                        src="workbench/lego.webp"
+                        alt="BrickScan web app in dark mode showing LEGO set 75192 Millennium Falcon with original RRP, 7,541 pieces, 10 minifigures, barcode metadata and copy-ready summary formats."
+                      />
+                    </div>
+                    <figcaption>
+                      <span class="caption">BrickScan / set lookup</span
+                      ><button class="mode" aria-pressed="false">
+                        True colour
+                      </button>
+                    </figcaption>
+                  </figure>
+                </div>
+                <dl class="metrics">
+                  <div>
+                    <dt>Catalog size</dt>
+                    <dd>31,300+ <span>official sets</span></dd>
+                  </div>
+                  <div>
+                    <dt>Runtime</dt>
+                    <dd>100% <span>on-device PWA</span></dd>
+                  </div>
+                  <div>
+                    <dt>Catalog bundle</dt>
+                    <dd>~860 KB <span>gzipped offline</span></dd>
+                  </div>
+                </dl>
+                <dl class="results">
+                  <div>
+                    <dt>On-device OCR and barcode vision</dt>
+                    <dd>
+                      Combines live BarcodeDetector and zxing-wasm barcode
+                      scanning with dual-polarity Tesseract.js OCR, Top-Hat
+                      background flattening, digit-confusion repair and
+                      piece-count cross-checks to read dark 18+ and light
+                      manuals without uploading images.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Sub-millisecond offline catalog</dt>
+                    <dd>
+                      Compiles Rebrickable CSVs, Brickset retail pricing
+                      (9,300+ sets with original RRP) and 5,400+ EAN/UPC
+                      barcodes into a static offline PWA bundle refreshed via
+                      GitHub Actions.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Scan tray and copy studio</dt>
+                    <dd>
+                      Supports live camera scanning, photo upload and clipboard
+                      paste, with one-tap exports for Summary, Gemini, Google
+                      Sheets (TSV), Marketplace Listing, One-Liner and Markdown
+                      plus a multi-set Scan Tray with CSV export.
                     </dd>
                   </div>
                 </dl>
@@ -750,7 +838,7 @@
                 ><kbd>/</kbd> Find</span
               >
             </button>
-            <span class="keys"><kbd>1–9</kbd> Open</span>
+            <span class="keys"><kbd>1–9</kbd> <kbd>0</kbd> Open</span>
             <button
               class="terminal-motion"
               aria-pressed="false"
